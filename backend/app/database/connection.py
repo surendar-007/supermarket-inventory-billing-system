@@ -12,9 +12,7 @@ def get_database():
         return _database
 
     if not Settings.MONGO_URI:
-        raise RuntimeError(
-            "MONGO_URI is missing. Configure it in the backend .env file."
-        )
+        raise RuntimeError("MONGO_URI is missing. Configure it in the backend .env file.")
 
     try:
         _client = MongoClient(
@@ -30,9 +28,12 @@ def get_database():
             _client.close()
         _client = None
         _database = None
-        raise ConnectionError(
-            f"Could not connect to MongoDB: {error}"
-        ) from error
+        raise ConnectionError(f"Could not connect to MongoDB: {error}") from error
+
+def get_mongo_client():
+    if _client is None:
+        raise RuntimeError("MongoDB is not connected.")
+    return _client
 
 def close_database():
     global _client, _database
