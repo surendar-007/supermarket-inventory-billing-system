@@ -1,79 +1,193 @@
 # Supermarket Inventory & Billing Management System
 
-A full-stack web application designed to simplify and manage the day-to-day operations of a supermarket. The system provides a centralized platform for managing products, monitoring inventory, handling supplier orders, and processing customer sales through a simple billing interface.
+A full-stack web application designed to simplify the day-to-day operations of a supermarket. It provides a centralized platform for managing products, monitoring inventory, handling supplier orders, processing customer sales, and generating reports.
 
-The application helps supermarket administrators maintain accurate stock records, manage product purchases, generate invoices, and monitor sales activity efficiently.
+The system helps supermarket administrators maintain accurate stock records, manage purchases, generate invoices, and monitor sales activity efficiently.
 
 ## Key Features
 
 ### 1. Dashboard
-- View an overview of supermarket operations.
-- Monitor daily sales revenue and number of bills generated.
-- Track total products and low-stock items.
-- View pending purchase orders and recent sales.
-- Get a simple sales summary.
+- Overview of supermarket operations.
+- Daily sales revenue and bill count.
+- Active products and low-stock alerts.
+- Pending purchase orders and recent sales.
+- Weekly sales activity.
 
 ### 2. Products & Inventory Management
 - Add, update, search, and deactivate products.
-- Organize products using categories.
-- Maintain product details, including SKU, purchase price, selling price, and stock quantity.
-- Set minimum stock levels and identify low-stock products.
-- Adjust inventory manually when required.
-- Maintain a history of stock movements, including purchases, sales, and manual adjustments.
+- Manage product categories.
+- Maintain SKU, purchase price, selling price, and stock quantity.
+- Set minimum stock levels.
+- Perform manual stock adjustments.
+- View stock movement history.
 
-### 3. Supplier & Purchase Order Management
-- Maintain supplier information.
-- Associate each product with its preferred supplier.
-- View products supplied by each supplier and their current stock levels.
-- Select multiple products and create a combined purchase order for a supplier.
-- Place individual orders directly from low-stock products.
-- Track pending and received purchase orders.
-- Update inventory only after confirming the delivery of ordered products.
+### 3. Supplier Management
+- Add and manage supplier details.
+- Associate preferred suppliers with products.
+- View products supplied by each supplier.
 
-### 4. Billing & Sales Management
-- Search products and add them to a billing cart.
-- Modify product quantities and remove items from the cart.
-- Calculate subtotals, discounts, and final bill amounts.
-- Support Cash and UPI payment methods.
-- Generate simple, printable supermarket invoices.
-- Maintain sales history and view or reprint previous invoices.
-- Automatically update stock after a successful sale.
+### 4. Purchase Order Management
+- Create purchase orders with multiple products.
+- Track pending and received orders.
+- Update inventory automatically when orders are received.
+
+### 5. Billing & Sales Management
+- Search products and add them to the billing cart.
+- Modify product quantities and remove items.
+- Calculate subtotal, discount, and final bill amount.
+- Support cash and UPI payment methods.
+- Generate and print invoices.
+- View and print previous invoices.
+- Automatically update stock after successful sales.
+
+### 6. Stock Movement Management
+- Track stock movements from purchases and sales.
+- Record manual stock adjustments.
+- View stock movement history.
+
+### 7. Reports & Analytics
+- Generate reports for selected date ranges.
+- View total revenue, bill count, and average bill value.
+- Identify best-selling products.
+- View daily sales summaries.
+- Check inventory valuation and low-stock products.
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React, TypeScript |
-| Styling | Tailwind CSS |
-| Backend | Python, Flask |
-| Database | MongoDB |
-| Database Integration | PyMongo |
-| API Testing | Postman |
-| Backend Testing | Pytest |
-| Frontend Testing | Vitest |
-| Version Control | Git, GitHub |
+- **Frontend:** React, TypeScript
+- **Styling:** Tailwind CSS
+- **Backend:** Python, Flask
+- **Database:** MongoDB
+- **Database Integration:** PyMongo
+- **Backend Testing:** Pytest
+- **Version Control:** Git, GitHub
 
 ## Application Workflow
 
-The system connects the major supermarket operations into one workflow:
-
-1. The administrator manages products, categories, and suppliers.
-2. Inventory levels are monitored to identify products that need replenishment.
-3. Purchase orders are created and sent to the respective suppliers.
-4. When goods are delivered and confirmed, the available stock is updated.
-5. Products are added to the billing cart when a sale is made.
-6. After successful billing, the system generates an invoice and deducts the sold quantities from inventory.
-7. Stock movements and sales records are maintained for future reference.
+1. The administrator manages products, categories, and supplier details.
+2. Inventory quantities and minimum stock levels are maintained.
+3. Purchase orders are created for products from suppliers.
+4. Received purchase orders automatically update stock quantities.
+5. Products are searched and added to the billing cart during sales.
+6. Invoices are generated after successful billing, and stock quantities are reduced.
+7. Purchase, sales, and manual stock changes are recorded in stock movements.
+8. Dashboard and reports provide an overview of sales and inventory performance.
 
 ## Project Structure
 
-The application is organized into two main parts:
+```text
+supermarket-inventory-billing-system/
+├── backend/
+│   ├── app/
+│   │   ├── config/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── services/
+│   ├── tests/
+│   ├── .env.example
+│   ├── requirements.txt
+│   └── run.py
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   └── services/
+│   ├── .env.example
+│   ├── package.json
+│   └── vite.config.ts
+└── README.md
+```
 
-- **Backend:** Handles authentication, business logic, REST APIs, database operations, inventory updates, and billing.
-- **Frontend:** Provides the administrator interface for managing products, suppliers, orders, inventory, and sales.
+## Installation and Setup
+
+### Prerequisites
+- Python
+- Node.js and npm
+- MongoDB
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/surendar-007/supermarket-inventory-billing-system.git
+cd supermarket-inventory-billing-system
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+python -m venv venv
+```
+
+Activate the virtual environment in Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file using `.env.example` and configure:
+
+```env
+SECRET_KEY=your-secret-key
+MONGO_URI=your-mongodb-connection-string
+DATABASE_NAME=supermarket_db
+```
+
+Start the backend:
+
+```bash
+python run.py
+```
+
+Backend runs at `http://127.0.0.1:5000`.
+
+### 3. Frontend Setup
+
+Open a new terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file using `.env.example` and configure:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend runs at `http://localhost:5173`.
+
+## Running Tests
+
+Run backend tests from the `backend` directory:
+
+```bash
+python -m pytest -v
+```
+
+Run the frontend production build from the `frontend` directory:
+
+```bash
+npm run build
+```
 
 ## Project Objective
 
-The primary objective of this project is to develop a practical and user-friendly supermarket management system that reduces manual record-keeping, improves inventory accuracy, simplifies supplier ordering, and makes billing operations more efficient.
-
----
+The objective of this project is to develop a practical supermarket management system that reduces manual recordkeeping, improves inventory accuracy, simplifies supplier and purchase order management, and makes billing and sales tracking more efficient.
