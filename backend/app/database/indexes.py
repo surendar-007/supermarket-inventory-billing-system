@@ -47,4 +47,15 @@
         name="purchase_orders_by_supplier"
     )
 
+    database.sales.create_index(
+        "invoice_number",
+        unique=True,
+        name="unique_invoice_number"
+    )
+
+    database.sales.create_index(
+        [("created_at", -1)],
+        name="sales_by_date"
+    )
+
     return True

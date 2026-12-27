@@ -1,10 +1,25 @@
-﻿from flask import Blueprint, jsonify, request
+﻿
+from flask import Blueprint, jsonify, request
 
 from app.database.connection import get_database
 from app.services.stock_service import adjust_stock
 from app.routes.resources import response_document, get_id, error
 
 stock_bp = Blueprint("stock", __name__)
+
+
+@stock_bp.route("/stock-movements", methods=["GET"])
+def all_stock_movements():
+    database = get_database()
+
+    movements = database.stock_movements.find().sort(
+        "created_at", -1
+    ).limit(500)
+
+    return jsonify({
+        "success": True,
+        "data": [response_document(item) for item in movements]
+    }), 200
 
 
 @stock_bp.route("/products/<product_id>/stock-adjustments", methods=["POST"])

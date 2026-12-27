@@ -1,4 +1,5 @@
-﻿from flask import Blueprint, jsonify, request
+﻿
+from flask import Blueprint, jsonify, request
 
 from app.services.purchase_order_service import (
     create_purchase_order,
@@ -23,10 +24,12 @@ def list_purchase_orders():
     try:
         status = request.args.get("status")
         orders = get_purchase_orders(status)
+
         return jsonify({
             "success": True,
-            "data": response_document(orders)
+            "data": [response_document(order) for order in orders]
         }), 200
+
     except ValueError as exc:
         return api_error(str(exc), 400)
     except RuntimeError as exc:
@@ -37,10 +40,12 @@ def list_purchase_orders():
 def purchase_order_detail(order_id):
     try:
         order = get_purchase_order(order_id)
+
         return jsonify({
             "success": True,
             "data": response_document(order)
         }), 200
+
     except ValueError as exc:
         return api_error(str(exc), 400)
     except LookupError as exc:
@@ -53,11 +58,13 @@ def purchase_order_detail(order_id):
 def create_order():
     try:
         order = create_purchase_order(request.get_json(silent=True) or {})
+
         return jsonify({
             "success": True,
             "message": "Purchase order created successfully.",
             "data": response_document(order)
         }), 201
+
     except ValueError as exc:
         return api_error(str(exc), 400)
     except LookupError as exc:
@@ -73,11 +80,13 @@ def create_order():
 def receive_order(order_id):
     try:
         order = receive_purchase_order(order_id)
+
         return jsonify({
             "success": True,
             "message": "Purchase order received. Stock has been updated.",
             "data": response_document(order)
         }), 200
+
     except ValueError as exc:
         return api_error(str(exc), 400)
     except LookupError as exc:
